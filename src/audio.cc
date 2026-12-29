@@ -21,9 +21,9 @@
 //    with this program; if not, write to the Free Software Foundation, Inc.,
 //    51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
-#include <SDL2/SDL_audio.h> // for AUDIO_S16
-#include <SDL2/SDL_error.h> // for SDL_GetError
-#include <SDL2/SDL_log.h> // for SDL_LogInfo, SDL_LOG_CATEGORY_APPLICATION
+#include <SDL3/SDL.h>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL.h>
 #include <cstring>
 
 #include "audio.h"
@@ -57,7 +57,7 @@ bool Audio::Init()
 {
     char PathFile[512];
 
-    if (Mix_OpenAudio(22050, AUDIO_S16, 1, 1024)) {
+    if (Mix_OpenAudio(22050, SDL_AUDIO_S16LE, 1, 1024)) {
         SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION, "Enable to init Sound card: %s", SDL_GetError());
         return false;
     }

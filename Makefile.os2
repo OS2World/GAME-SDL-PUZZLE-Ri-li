@@ -1,0 +1,30 @@
+# Makefile.os2 -- Ri-li for ArcaOS/OS2 with SDL3
+SHELL    = sh
+CC       = gcc
+CXX      = g++
+SDL3DIR ?= ../../LIBs/LIB-SDL3
+CFLAGS   = -D__unix__ -Isrc -O2 -mstackrealign -I. -I$(SDL3DIR)/sdl3/include -I$(SDL3DIR)/addons/upstream-mixer/include $(EXTRA_CFLAGS)
+CXXFLAGS = $(CFLAGS) -std=gnu++11
+LDFLAGS  = -Zomf -Zhigh-mem -Zmap
+
+OBJS = src/audio.obj src/screen.obj src/editor.obj src/game.obj src/gamepad.obj src/level.obj src/loco.obj src/main.obj src/menu.obj src/mouse.obj src/sprite.obj src/utils.obj src/sdl3_mixer_compat.obj
+
+all: rili.exe dlls
+
+dlls:
+	cp $(SDL3DIR)/sdl3.dll $(SDL3DIR)/addons/sdl3mix.dll .
+
+rili.exe: $(OBJS) rili.def
+	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(SDL3DIR)/addons/out/sdl3mix.a $(SDL3DIR)/package/out/sdl3.a -lm rili.def
+
+%.obj: %.c
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+%.obj: %.cpp
+	$(CXX) $(CXXFLAGS) -c -o $@ $<
+
+clean:
+	rm -f $(OBJS) rili.exe rili.map
+
+%.obj: %.cc
+	$(CXX) $(CXXFLAGS) -c -o $@ $<

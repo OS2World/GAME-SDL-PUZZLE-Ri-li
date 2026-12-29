@@ -24,7 +24,7 @@
 #ifndef AUDIO_DOM_
 #define AUDIO_DOM_
 
-#include <SDL2/SDL_mixer.h>
+#include "sdl3_mixer_compat.h"
 
 /*** Enumération des sons ***/
 /****************************/

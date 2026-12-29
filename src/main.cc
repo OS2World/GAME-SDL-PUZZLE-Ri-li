@@ -23,15 +23,20 @@
 
 #include <cstdlib>
 #include <cstring>
-#include <SDL2/SDL_error.h> // for SDL_GetError
-#include <SDL2/SDL_hints.h> // for SDL_SetHint, SDL_HINT_RENDER_SCALE_QUALITY
-#include <SDL2/SDL_log.h> // for SDL_LogError, SDL_LOG_CATEGORY_APPLICATION
-#include <SDL2/SDL_mouse.h> // for SDL_ShowCursor
-#include <SDL2/SDL_render.h> // for SDL_CreateRenderer, SDL_DestroyRenderer
-#include <SDL2/SDL_timer.h> // for SDL_GetTicks
-#include <SDL2/SDL_video.h> // for SDL_CreateWindow, SDL_DestroyWindow
-#include <SDL2/SDL.h>
-#include <SDL2/SDL_mixer.h>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <SDL3/SDL.h>
+#include "sdl3_window_compat.h"
+#include <SDL3_mixer/SDL_mixer.h>
 
 #include "config.h"
 #include "preference.h"
@@ -99,7 +104,7 @@ int main(int narg, char *argv[])
 
     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
     // Initiliase SDL
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) < 0) {
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD) == false) {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Unable to initialize SDL: %s", SDL_GetError());
         exit(-1);
     }
@@ -109,15 +114,14 @@ int main(int narg, char *argv[])
     // Demande la resolution Video
     int vOption = SDL_WINDOW_RESIZABLE;
     if (Pref.FullScreen) {
-        vOption |= SDL_WINDOW_FULLSCREEN_DESKTOP;
+        vOption |= SDL_WINDOW_FULLSCREEN;
     }
 
-    sdlWindow = SDL_CreateWindow(Titre, 0, 0, 800, 600, vOption);
-    sdlRenderer = SDL_CreateRenderer(sdlWindow, -1, 0);
-    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "linear");
-    SDL_RenderSetLogicalSize(sdlRenderer, 800, 600);
+    sdlWindow = CompatCreateWindow(Titre, 800, 600, 0, vOption);
+    sdlRenderer = SDL_CreateRenderer(sdlWindow, NULL);
+    SDL_SetRenderLogicalPresentation(sdlRenderer, 800, 600, SDL_LOGICAL_PRESENTATION_LETTERBOX);
 
-    SDL_ShowCursor(0); // Masque le curseur
+    SDL_HideCursor(); // Masque le curseur
 
     Audio audio;
     audio.Init();

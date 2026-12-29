@@ -1,3 +1,15 @@
+# Ri-li for ArcaOS and OS/2 (SDL3)
+
+Drive a wooden toy train around the track and collect all the wagons.
+
+* Original: Ri-li by Dominique Roux-Serret, continued by Johnny Jazeix (from the Debian archive); music by Maf464
+* Licence: GPL-3.0
+* **Alt+Enter** switches between full screen and window, **Ctrl+X** quits.
+* Build on ArcaOS with `compile.cmd`; it needs the SDL3 tree in `LIBs/LIB-SDL3` next to this repository.
+* Tried only in an ArcaOS virtual machine; SDL3 for OS/2 is still an alpha port.
+
+---
+
 Li-Ri is a fork of Ri-li (http://www.ri-li.org).
 
 Li-Ri is a arcade game licensed under the GPL (General Public License).
